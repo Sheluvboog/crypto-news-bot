@@ -21,8 +21,29 @@ model NewsItem {
   url         String
   imageUrl    String?
   publishedAt DateTime
-  createdAt   DateTime  @default(now())
-  sentAt      DateTime?
+  createdAt   DateTime   @default(now())
+  deliveries  Delivery[]
 
   @@id([source, guid])
+}
+
+model User {
+  id             Int        @id @default(autoincrement())
+  telegramChatId BigInt?    @unique
+  email          String     @unique
+  passwordHash   String
+  createdAt      DateTime   @default(now())
+  deliveries     Delivery[]
+}
+
+model Delivery {
+  userId Int
+  source String
+  guid   String
+  sentAt DateTime?
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  newsItem NewsItem @relation(fields: [source, guid], references: [source, guid], onDelete: Restrict)
+
+  @@id([userId, source, guid])
 }
