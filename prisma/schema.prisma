@@ -28,12 +28,13 @@ model NewsItem {
 }
 
 model User {
-  id             Int        @id @default(autoincrement())
-  telegramChatId BigInt?    @unique
-  email          String     @unique
-  passwordHash   String
-  createdAt      DateTime   @default(now())
-  deliveries     Delivery[]
+  id               Int        @id @default(autoincrement())
+  telegramChatId   BigInt?    @unique
+  email            String     @unique
+  passwordHash     String
+  createdAt        DateTime   @default(now())
+  telegramLinkedAt DateTime?
+  deliveries       Delivery[]
 }
 
 model Delivery {
