@@ -1,6 +1,9 @@
 import { Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
+import { UserModule } from '../user.module';
+import { AuthService } from './auth.service';
+
 
 @Module({
   imports: [
@@ -11,6 +14,8 @@ import { ConfigService } from '@nestjs/config';
         signOptions: { expiresIn: '1h' },
       }),
     }),
+    UserModule,
   ],
+  providers: [AuthService],
 })
 export class AuthModule {}
