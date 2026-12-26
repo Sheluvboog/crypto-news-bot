@@ -6,4 +6,8 @@ export const NEWS_CHANNELS: NewsChannel[] = [
     source: 'coindesk',
     feedUrl: 'https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml',
   },
+  {
+    source: 'decrypt',
+    feedUrl: 'https://decrypt.co/feed',
+  },
 ];
