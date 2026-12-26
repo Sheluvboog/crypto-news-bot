@@ -5,10 +5,18 @@ import { ConfigModule } from '@nestjs/config';
 import { PrismaService } from './prisma.service';
 import { UserService } from './user.service';
 import { NewsService } from './news/news.service';
+import { ScheduleModule } from '@nestjs/schedule';
+import { NewsCollector } from './news/news.collector';
 
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true })],
+  imports: [ConfigModule.forRoot({ isGlobal: true }), ScheduleModule.forRoot()],
   controllers: [AppController],
-  providers: [AppService, PrismaService, UserService, NewsService],
+  providers: [
+    AppService,
+    PrismaService,
+    UserService,
+    NewsService,
+    NewsCollector,
+  ],
 })
 export class AppModule {}
