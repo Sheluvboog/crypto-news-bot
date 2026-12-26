@@ -7,3 +7,8 @@ export interface NormalizedNews {
   imageUrl?: string;
   publishedAt: Date;
 }
+
+export interface NewsChannel {
+  source: string;
+  feedUrl: string;
+}
